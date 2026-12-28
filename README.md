@@ -18,6 +18,7 @@ A pixel-style daily planner for 2027, with a game start screen, pastel colours a
 1. Open the website link, or download `index.html` and open it in a browser.
 2. Tap **press start**.
 3. Choose a page and start typing.
+4. **UPDATE** = new themes available! with their cute theme pets!
 
 ## Saving your work
 
