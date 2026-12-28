@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>soft system 2027</title>
+<title>DAY FILE 2027</title>
 <meta name="claude:search" content="DAY FILE 2027 is a pixel-style planner with a game start screen. Plan each day and week, tick to-dos and habits, add sticky notes, move content ideas along, rate a life wheel and log anger with a breathing tool. Pastel colours and pixel pets.">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -104,10 +104,77 @@ nav button:nth-child(4n+1){background:var(--p1)}nav button:nth-child(4n+2){backg
 .note:nth-child(3n+2){background:#ffd3e4;transform:rotate(2deg)}.note:nth-child(3n){background:#d3f1e1}
 .note textarea{border:0;background:none;color:inherit;min-height:90px}.note button{background:none;border:0;color:inherit;padding:2px 6px}
 #addnote{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;background:#fff3b0;color:#453750;border:2px solid #453750;box-shadow:3px 3px 0 #453750}
+:root[data-skin=blue][data-mode=light]{color-scheme:light;--bg:#dde9f9;--card:#f7faff;--ink:#34496e;--mute:#61749a;--line:#c3d4ee;--blue:#a9c6ef;--p1:#e3eeff;--p2:#eef6ff;--p3:#e9e8ff;--p4:#dff3fb}
+:root[data-skin=blue][data-mode=dark]{color-scheme:dark;--bg:#1b2438;--card:#232e47;--ink:#e8f0ff;--mute:#a9bbdd;--line:#3d4d72;--blue:#4f6ca5;--p1:#29385a;--p2:#253c52;--p3:#33315a;--p4:#1f3f52}
+:root[data-skin=taupe][data-mode=light]{color-scheme:light;--bg:#e5dbd5;--card:#fbf7f4;--ink:#533d36;--mute:#80675f;--line:#d5c4bb;--blue:#c3a398;--p1:#f1e3dc;--p2:#ede6dc;--p3:#f6ead7;--p4:#e9dedb}
+:root[data-skin=taupe][data-mode=dark]{color-scheme:dark;--bg:#2a2220;--card:#352b28;--ink:#f5e9e3;--mute:#c4ada4;--line:#55443e;--blue:#80625a;--p1:#463430;--p2:#40372f;--p3:#4a3d2c;--p4:#3d3231}
+:root[data-skin=pink][data-mode=light]{color-scheme:light;--bg:#fadfe9;--card:#fff8fa;--ink:#7a3a59;--mute:#a15f7e;--line:#f0c3d5;--blue:#f4aec9;--p1:#ffe4ee;--p2:#fdeaf6;--p3:#fff0f0;--p4:#f8e3f1}
+:root[data-skin=pink][data-mode=dark]{color-scheme:dark;--bg:#311b27;--card:#3f2432;--ink:#ffe6f0;--mute:#d9a5bd;--line:#6b3f55;--blue:#a3567a;--p1:#502b3e;--p2:#4a2a45;--p3:#4f2d33;--p4:#45283f}
+:root[data-skin=lilac][data-mode=light]{color-scheme:light;--bg:#f1eafc;--card:#fffafd;--ink:#584866;--mute:#7d6e8a;--line:#d8cbea;--blue:#c9bdf2;--p1:#ffe3ee;--p2:#ddf4e8;--p3:#fff3cc;--p4:#dfeeff}
+:root[data-skin=lilac][data-mode=dark]{color-scheme:dark;--bg:#262033;--card:#302940;--ink:#f3eaff;--mute:#bcaecb;--line:#54476a;--blue:#6f5f9e;--p1:#4a2f42;--p2:#274239;--p3:#463d27;--p4:#2a3852}
+html:not([data-skin=lilac]) body{background-image:radial-gradient(var(--blue) 2px,transparent 3px);background-size:30px 30px}
+html:not([data-skin=lilac]) .st{display:none}
+html:not([data-skin=lilac]) #cover{background:radial-gradient(var(--blue) 2px,transparent 3px) 0 0/34px 34px,var(--bg);color:var(--ink)}
+html:not([data-skin=lilac]) #cover :is(i,em){color:var(--ink)}
+html:not([data-skin=lilac]) #cover b{text-shadow:5px 5px 0 var(--blue)}
+html:not([data-skin=lilac]) #cover :is(.box,.go){background:var(--card);border-color:var(--ink);color:var(--ink)}
+#look{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#look button.on{outline:3px solid var(--ink)}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#deco svg{position:absolute;width:clamp(30px,5vw,64px);height:auto;animation:float 4s ease-in-out infinite}
+#hdeco{position:absolute;right:0;top:0;display:flex;gap:8px;pointer-events:none}
+#hdeco svg{width:clamp(34px,7vw,66px);animation:sway 3s ease-in-out infinite}#hdeco svg:nth-child(2){animation-delay:.8s;margin-top:34px}#hdeco svg:nth-child(3){animation-delay:1.6s}
+@keyframes sway{50%{transform:translateY(-8px) rotate(-12deg)}}
+html[data-skin=blue] :is(#deco,#hdeco) svg:nth-child(3n+1){animation:drift 5s ease-in-out infinite}
+html[data-skin=blue] :is(#deco,#hdeco) svg:nth-child(3n+2){animation:rock 3s ease-in-out infinite}
+html[data-skin=blue] :is(#deco,#hdeco) svg:nth-child(3n){animation:twinkle 1.6s ease-in-out infinite}
+html[data-skin=taupe] :is(#deco,#hdeco) svg:nth-child(3n+1){animation:spin 7s linear infinite}
+html[data-skin=taupe] :is(#deco,#hdeco) svg:nth-child(3n+2){animation:squish 1.4s ease-in-out infinite}
+html[data-skin=taupe] :is(#deco,#hdeco) svg:nth-child(3n){animation:rock .9s ease-in-out infinite}
+html[data-skin=pink] :is(#deco,#hdeco) svg:nth-child(3n+1){animation:flutter 1.8s ease-in-out infinite}
+html[data-skin=pink] :is(#deco,#hdeco) svg:nth-child(3n+2){animation:beat 1.2s ease-in-out infinite}
+html[data-skin=pink] :is(#deco,#hdeco) svg:nth-child(3n){transform-origin:top;animation:rock 2.2s ease-in-out infinite}
+@keyframes drift{50%{transform:translateX(16px)}}
+@keyframes rock{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes twinkle{50%{transform:scale(.55) rotate(45deg);opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes squish{50%{transform:scale(1.15,.85)}}
+@keyframes flutter{50%{transform:scaleX(.7)}}
+@keyframes beat{20%,60%{transform:scale(1.25)}40%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(125vh) rotate(360deg)}}
+@keyframes rise{from{transform:translateY(125vh)}to{transform:translateY(0) rotate(30deg)}}
+html[data-skin=blue] :is(#deco,#hdeco) svg{animation-name:drift;animation-duration:6s;animation-timing-function:ease-in-out}
+html[data-skin=taupe] :is(#deco,#hdeco) svg{animation-name:roll;animation-duration:3.5s}
+html[data-skin=pink] :is(#deco,#hdeco) svg{animation-name:beat;animation-duration:1.6s}
+@keyframes drift{0%,100%{transform:translateX(-10px);opacity:1}50%{transform:translateX(12px);opacity:.55}}
+@keyframes roll{0%,100%{transform:rotate(-18deg)}25%{transform:translateY(-14px) rotate(8deg) scale(1.1,.9)}50%{transform:rotate(22deg)}75%{transform:translateY(-6px) rotate(0)}}
+@keyframes beat{0%,40%,100%{transform:scale(1) rotate(-6deg)}20%{transform:scale(1.25) rotate(6deg)}}
+html[data-skin=blue] .note{position:relative;margin-top:34px;border-radius:38px;background:#e3f0ff;padding:10px 16px;box-shadow:0 6px 0 #9fbbe6;transform:none}
+html[data-skin=blue] .note::before,html[data-skin=blue] .note::after{content:'';position:absolute;border-radius:50%;background:#e3f0ff;width:80px;height:80px;top:-30px;left:28px}
+html[data-skin=blue] .note::after{width:58px;height:58px;top:-18px;left:96px}
+html[data-skin=blue] .note>*{position:relative;z-index:1}
+html[data-skin=taupe] .note{width:220px;height:220px;border-radius:50%;padding:42px 30px;text-align:center;box-shadow:inset 0 0 0 8px #c99a68;background:radial-gradient(circle at 20% 22%,#6b4535 9px,transparent 10px),radial-gradient(circle at 82% 30%,#6b4535 7px,transparent 8px),radial-gradient(circle at 18% 75%,#6b4535 6px,transparent 7px),radial-gradient(circle at 76% 82%,#6b4535 9px,transparent 10px),#edcb9d}
+html[data-skin=pink] .note{width:240px;height:220px;padding:48px 42px;text-align:center;background:#ffc2da;box-shadow:none;clip-path:path('M120 216C-60 105 25-32 120 38C215-32 300 105 120 216Z')}
+html[data-skin=pink] .note textarea{text-align:center;resize:none}html[data-skin=taupe] .note textarea{text-align:center;resize:none}
+:root[data-skin=matcha][data-mode=light]{color-scheme:light;--bg:#e1ead3;--card:#f9fbf1;--ink:#3f5232;--mute:#647552;--line:#cbd9b6;--blue:#a9c58a;--p1:#e8f2d8;--p2:#f4f0dc;--p3:#dcefe0;--p4:#eef5e4}
+:root[data-skin=matcha][data-mode=dark]{color-scheme:dark;--bg:#1f271b;--card:#29341f;--ink:#eef6e2;--mute:#b4c49f;--line:#435234;--blue:#5f7c46;--p1:#303d26;--p2:#3b3a27;--p3:#243c2e;--p4:#34422c}
+:root[data-skin=midnight][data-mode=light]{color-scheme:light;--bg:#dfe3f5;--card:#f7f8ff;--ink:#252b5c;--mute:#535b8c;--line:#c6cbe8;--blue:#9aa6e8;--p1:#e6e9ff;--p2:#e0eefb;--p3:#ece4fb;--p4:#dde6fa}
+:root[data-skin=midnight][data-mode=dark]{color-scheme:dark;--bg:#0b0e22;--card:#141936;--ink:#e4e8ff;--mute:#9ca5d6;--line:#2c356b;--blue:#4350a8;--p1:#1b2148;--p2:#14294a;--p3:#251d4a;--p4:#162455}
+:root[data-skin=acubi][data-mode=light]{color-scheme:light;--bg:#dcdcd9;--card:#f4f4f1;--ink:#2c2c31;--mute:#5f5f66;--line:#c2c2bf;--blue:#aeb6c2;--p1:#ebebe8;--p2:#e2e5ea;--p3:#efeeea;--p4:#e6e6e3}
+:root[data-skin=acubi][data-mode=dark]{color-scheme:dark;--bg:#1b1b1e;--card:#27272b;--ink:#ececea;--mute:#a8a8ae;--line:#47474e;--blue:#666e7c;--p1:#303035;--p2:#2b2f37;--p3:#343330;--p4:#2e2e31}
+html[data-skin=taupe] :is(#deco,#hdeco) svg{animation-name:wobble;animation-duration:2s;}
+html[data-skin=matcha] :is(#deco,#hdeco) svg{animation-name:wobble;animation-duration:4s;}
+html[data-skin=blue] :is(#deco,#hdeco) svg{animation-name:drift;animation-duration:6s;}
+html[data-skin=pink] :is(#deco,#hdeco) svg{animation-name:beat;animation-duration:1.6s;}
+html[data-skin=midnight] :is(#deco,#hdeco) svg{animation-name:drift;animation-duration:2.4s;animation-timing-function:steps(5);}
+html[data-skin=acubi] :is(#deco,#hdeco) svg{animation-name:wobble;animation-duration:3s;animation-timing-function:steps(5);}
+#deco svg,#hdeco svg{shape-rendering:crispEdges}
+@keyframes wobble{25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+@keyframes drift{50%{transform:translate(10px,-14px)}}
+@keyframes beat{50%{transform:scale(1.25)}}
 </style></head><body>
 <button id="cover"><i>✦ new save file ✦</i><b>DAY FILE<em>2027</em></b><span class="pet" data-p="cat"></span><span class="box">* hi! your new year is ready.<br>* stay determined, take it day by day.</span><span class="hp">♥ LV 4 &nbsp; HP <u></u> 20/20</span><span class="go">▶ press start</span><span class="bar"><s></s></span></button>
 <main>
-<header>
+<header><div id="hdeco" aria-hidden="true"></div>
 <svg class="st" style="right:4%;top:-8px" width="54" height="54" viewBox="0 0 40 40" fill="var(--blue)" stroke="var(--ink)"><path d="M20 1Q23 17 39 20Q23 23 20 39Q17 23 1 20Q17 17 20 1Z"/></svg>
 <svg class="st" style="right:18%;top:38px;animation-delay:1s" width="62" height="30" viewBox="0 0 62 30" fill="none" stroke="var(--mute)" stroke-width="2.5"><path d="M12 8H50a7 7 0 010 14H14M12 8a6 6 0 100 12a4 4 0 100-8L52 22"/></svg>
 <svg class="st" style="right:32%;top:-4px;animation-delay:2s" width="30" height="30" viewBox="0 0 32 32" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"><path d="M16 28C-6 14 8-2 16 9c8-11 22 5 0 19Z"/></svg>
@@ -116,6 +183,7 @@ nav button:nth-child(4n+1){background:var(--p1)}nav button:nth-child(4n+2){backg
 <svg class="doodle" viewBox="0 0 210 30" aria-hidden="true"><path d="M4 18q15-16 30 0t30 0t30 0q14-26 18 0q-12-14 16-9q-28-3-6 9q8-14 26-4t36-4"/></svg>
 <div class="pals"><button class="pet" data-p="cat" aria-label="cat"></button><button class="pet" data-p="bunny" aria-label="bunny" style="animation-delay:.4s"></button><button class="pet" data-p="star" aria-label="star pet" style="animation-delay:.8s"></button><div class="say" id="say" aria-live="polite">hi! tap one of us ☆</div></div>
 </header>
+<div id="look" aria-label="theme settings"></div>
 <p><small id="sync" role="status"></small></p>
 <nav id="nav"></nav>
 <div id="stk"></div>
@@ -123,6 +191,7 @@ nav button:nth-child(4n+1){background:var(--p1)}nav button:nth-child(4n+2){backg
 <div id="view"></div>
 <div class="track" aria-hidden="true"><span class="pet" data-p="cat"></span></div>
 <div class="row" style="justify-content:space-between"><button id="prev">Previous page</button><button id="next">Next page</button></div>
+<details><summary>Settings: change theme</summary><div class="row" id="themes" style="margin-top:10px"></div></details>
 <details><summary>Back up or restore my planner</summary>
 <p><small>When the line under the title says saved online, your entries are also stored with your Claude account. A backup is still a good spare copy.</small></p>
 <textarea id="bk"></textarea>
@@ -130,7 +199,7 @@ nav button:nth-child(4n+1){background:var(--p1)}nav button:nth-child(4n+2){backg
 </main>
 <script>
 const $=s=>document.querySelector(s),KEY='soft2027';
-const base={week:{},habits:['study 2h','CTF / lab','move 30 min','3 real meals','water','sleep by 12'],done:{},pipe:[],wheel:{},anger:[],water:{},note:{},todo:{},sticky:[]};
+const base={week:{},habits:['study 2h','CTF / lab','move 30 min','3 real meals','water','sleep by 12'],done:{},pipe:[],wheel:{},anger:[],water:{},note:{},todo:{},sticky:[],theme:'lilac'};
 let S={...base};try{S={...base,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 function save(){keep();clearTimeout(timer);timer=setTimeout(push,800)}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'sync',JSON.stringify(seen))}catch(e){$('#msg').textContent='Could not save in this browser. Copy a backup.'}}
@@ -179,7 +248,15 @@ function drawSticky(){$('#stk').innerHTML=S.sticky.map((t,n)=>`<div class="note"
 $('#addnote').onclick=()=>{S.sticky=[...S.sticky,''];save();drawSticky();const a=$('#stk .note:last-child textarea');a.scrollIntoView({block:'center'});a.focus({preventScroll:true})};
 $('#stk').addEventListener('input',e=>{S.sticky[e.target.dataset.s]=e.target.value;save()});
 $('#stk').addEventListener('click',e=>{const b=e.target,n=b.dataset.x;if(n===undefined)return;if(S.sticky[n]&&b.textContent=='remove'){b.textContent='tap again to remove';return}S.sticky=S.sticky.filter((_,i)=>i!=n);save();drawSticky()});
-function render(){drawSticky();if(shown!==tab){shown=tab;const v=$('#view');v.classList.remove('turn');void v.offsetWidth;v.classList.add('turn')}$('#nav').innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');$('#view').innerHTML=V[tab]()}
+const THEMES={lilac:null,
+'strawberry':['#ffe9f0','#fff9fb','#6a3f52','#8d6274','#f1c3d3','#ffb3cb','#ffdbe7','#ffeedd','#fff5d6','#f6e1ff'],
+'matcha':['#e6f2e3','#fbfef8','#3f5740','#647a63','#c5dcc0','#b4d8a8','#dcefd3','#f3f1cf','#e2f4ea','#fdeedc'],
+'blue sky':['#dfeeff','#fbfdff','#344a6b','#5b7194','#bfd5f0','#a9cbf7','#d6e8ff','#ffe4ee','#e7e3ff','#dcf5f2'],
+'midnight':['#0b0716','#171127','#f1eaff','#b7aacd','#3b2f5c','#6b4bb0','#2a1d45','#14303a','#3a2a1e','#1b2448'],
+'acubi grey':['#d9d8d5','#f1f0ec','#232327','#5f5f66','#bdbcb9','#b4b6bb','#e4e3df','#d5d6d9','#ecebe6','#cfd3d8']};
+function theme(){const t=THEMES[S.theme],st=document.documentElement.style;['bg','card','ink','mute','line','blue','p1','p2','p3','p4'].forEach((k,i)=>t?st.setProperty('--'+k,t[i]):st.removeProperty('--'+k));st.colorScheme=t?(S.theme=='midnight'?'dark':'light'):'';$('#themes').innerHTML=Object.keys(THEMES).map(n=>`<button data-th="${n}" aria-pressed="${n==S.theme}">${n==S.theme?'✓ ':''}${n}</button>`).join('')}
+$('#themes').onclick=e=>{const n=e.target.dataset.th;if(n){S.theme=n;save();theme()}};
+function render(){theme();drawSticky();if(shown!==tab){shown=tab;const v=$('#view');v.classList.remove('turn');void v.offsetWidth;v.classList.add('turn')}$('#nav').innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');$('#view').innerHTML=V[tab]()}
 function route(){tab=V[location.hash.slice(1)]?location.hash.slice(1):'today';render()}
 addEventListener('hashchange',route);
 let armed;
@@ -224,5 +301,36 @@ const LINES=['one page of notes still counts.','water break? ☆','what is today
 document.querySelectorAll('.pals .pet').forEach(el=>el.onclick=()=>$('#say').textContent=LINES[said++%LINES.length]);
 function icon(n){const I={clip:['...kkk...','.kkkkkkk.','.kwwwwwk.','.kpwkkwk.','.kwwwwwk.','.kpwkkwk.','.kwwwwwk.','.kkkkkkk.'],heart:['.........','.kk...kk.','kppk.kppk','kpppkpppk','kpppppppk','.kpppppk.','..kpppk..','...kkk...'],phones:['..kkkkk..','.k.....k.','k.......k','k.......k','kkk...kkk','kpk...kpk','kpk...kpk','kkk...kkk']};return '<svg class="ic" viewBox="0 0 9 8" aria-hidden="true">'+I[n].map((r,y)=>[...r].map((c,x)=>c=='.'?'':`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${{k:'#75607a',w:'#fdf9f4',p:'#f4a9c0'}[c]}"/>`).join('')).join('')+'</svg>'}
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='td'){$('[data-a=addt]').click();$('#td').focus()}});
+const C={K:'#5a4650',W:'#fffdf8',R:'#e4576e',P:'#f7a8c4',Y:'#ffdc6b',B:'#9a6648',T:'#e8bd85',G:'#a5cc72',D:'#5f8a4a',S:'#a9d4f7',L:'#c6b5f0',M:'#b7bdc9',N:'#4b5aa8'};
+const SP={
+taupe:['..KKKKKKKK..|.KBBBBBBBBK.|KBTTTTTTTTBK|KBTTTTTTTTBK|.KTKTTTTKTK.|.KTPTKKTPTK.|.KTTTTTTTTK.|.KTTTTTTTTK.|.KKKKKKKKKK.|..K......K..',
+'....KKKK....|..KKPPPPKK..|.KPPYPPSPPK.|KPPPPKKPPPPK|KPPPK..KPPPK|KTKPPKKPPKTK|KTPTTTTTTPTK|.KTTTKKTTTK.|..KKTTTTKK..|....KKKK....',
+'.....KK.....|....KWWK....|...KWWWWK...|..KWWWWWWK..|.KWKWWWWKWK.|.KWPWKKWPWK.|KWWWWWWWWWWK|KWWWNNNNWWWK|KWWWNNNNWWWK|.KKKKKKKKKK.'],
+matcha:['..KK....KK..|.KWKK..KKWK.|.KGGGKKGGGK.|KGGGGGGGGGGK|KGPGKKKKGPGK|KGGGGGGGGGGK|.KGGWWWWGGK.|KGKGWWWWGKGK|KGKGGGGGGKGK|.KKKKKKKKKK.',
+'....KKKK....|..KKRRRRKK..|.KRWWRRRRRK.|KRRWWRRRWWRK|KRRRRRRRWWRK|.KKKKKKKKKK.|..KWKWWKWK..|..KPWKKWPK..|..KWWWWWWK..|...KKKKKK...',
+'............|...KKKKK....|..KBKBKBKK..|.KBBBBBBBBK.|KBKBBBKTTTK.|KBBBBKTTKTTK|KBKBBKTPTTKK|.KBBBKTTTTK.|..KKKKKKKK..|...K....K...'],
+blue:['............|....KKK.....|..KKWWWKKK..|.KWWWWWWWWK.|KWWKWWWWKWWK|KWPWWKKWWPWK|KWWWWWWWWWWK|.KKKKKKKKKK.|..S...S...S.|.S...S...S..',
+'....S..S....|.....SS.....|...KKKKK..KK|.KKSSSSSKKSK|KSSSSSSSSSSK|KSKSSSSSSSK.|KSPSSSSSSK..|.KWWWWWWK...|..KKKKKK....|............',
+'....KKKK....|..KKYYK.....|.KYYYK......|KYYYK.......|KYKYK.......|KYPYYK......|KYYYYYKKKKK.|.KYYYYYYYK..|..KKYYYKK...|....KKK.....'],
+pink:['..KK....KK..|.KPPK..KPPK.|KPWPPKKPPPPK|KWPPPPPPPPPK|KPPKPPPPKPPK|KPRPPKKPPRPK|.KPPPPPPPPK.|..KPPPPPPK..|...KPPPPK...|.....KK.....',
+'....D..D....|..DDDDDDDD..|.KRRDDDDRRK.|KRYRRRRRYRRK|KRRKRRRRKRRK|KRPRRKKRRPRK|.KRRYRRYRRK.|..KRRRRRRK..|...KRRRRK...|....KKKK....',
+'............|.KK......KK.|KPPK....KPPK|KPWPKKKKPPPK|KPPPPRRPPPPK|KPPPKRRKPPPK|.KKKPKKPKKK.|..KPPK.KPPK.|.KPPK...KPPK|.KK......KK.'],
+midnight:['.....RR.....|.....KK.....|..KKKKKKKK..|.KMMMMMMMMK.|KKMSSMMSSMKK|KKMSSMMSSMKK|.KMMKKKKMMK.|..KKKKKKKK..|..KNNYYNNK..|..KK....KK..',
+'....KKKK....|...KSSSSK...|..KSKSSKSK..|..KSSKKSSK..|.KKKKKKKKKK.|KMMMMMMMMMMK|KMYMMYYMMYMK|.KKKKKKKKKK.|...Y....Y...|..Y......Y..',
+'KKKK....KKKK|.KK......KK.|..K.KKKK.K..|..KKLLLLKK..|..KLSLLSLK..|..KLLKKLLK..|..KKLLLLKK..|.K..KKKK..K.|KK...RR...KK|............'],
+acubi:['....KKKK....|...KMWMMK...|...KWMMMK...|...KKMMKK...|....KMMK....|.....KK.....|....KMMK....|....KMMK....|....KMMK....|.....KK.....',
+'...K.KK.K...|...KMKKMK...|...KMKKMK...|...KMMMMK...|...KKMMKK...|....KMMK....|....KMMK....|....KMMK....|....KMMK....|.....KK.....',
+'...M..M.....|....M..M....|...M..M.....|KKKKKKKKK...|KWWWWWWWKKK.|KWKWWWKWK.K.|KWWWKWWWK.K.|KWWWWWWWKKK.|.KWWWWWK....|..KKKKK.....']};
+const sprite=g=>'<svg viewBox="0 0 12 10" aria-hidden="true">'+g.split('|').map((r,y)=>[...r].map((c,x)=>c=='.'?'':`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${C[c]}"/>`).join('')).join('')+'</svg>';
+const IDX={cat:0,bunny:1,star:2};
+const SPOTS=['left:1%;top:12%','right:1%;top:22%','left:2%;top:48%','right:2%;top:60%','left:1%;top:80%','right:4%;top:84%'];
+document.body.insertAdjacentHTML('beforeend','<div id="deco" aria-hidden="true"></div>');
+let look={skin:'lilac',mode:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'};try{look={...look,...JSON.parse(localStorage.getItem(KEY+'look'))}}catch(e){}
+const NAMES={lilac:'lilac',blue:'☁ cloudy blue',taupe:'● taupe cookie',pink:'♥ soft pink',matcha:'♣ matcha forest',midnight:'☾ midnight robo',acubi:'✦ acubi'};
+function dress(){const r=document.documentElement,st=(SP[look.skin]||[]).map(sprite);document.querySelectorAll('.pet').forEach(el=>{el.dataset.o??=el.innerHTML;el.innerHTML=st[IDX[el.dataset.p]]||el.dataset.o});r.dataset.skin=look.skin;r.dataset.mode=look.mode;
+$('#hdeco').innerHTML=st.join('');$('#deco').innerHTML=st.length?SPOTS.map((p,i)=>st[i%3].replace('<svg ',`<svg style="${p};animation-delay:${i*.6}s" `)).join(''):'';
+$('#look').innerHTML=Object.entries(NAMES).map(([k,n])=>`<button data-k="${k}" class="${k==look.skin?'on':''}">${n}</button>`).join('')+`<button data-m="1">${look.mode=='dark'?'☀ light mode':'☾ dark mode'}</button>`}
+$('#look').onclick=e=>{const d=e.target.dataset;if(d.k)look.skin=d.k;else if(d.m)look.mode=look.mode=='dark'?'light':'dark';else return;try{localStorage.setItem(KEY+'look',JSON.stringify(look))}catch(x){}dress()};
+dress();
 route();startSync();
 </script></body></html>
