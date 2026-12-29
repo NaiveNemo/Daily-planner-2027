@@ -183,7 +183,6 @@ html[data-skin=acubi] :is(#deco,#hdeco) svg{animation-name:wobble;animation-dura
 <svg class="doodle" viewBox="0 0 210 30" aria-hidden="true"><path d="M4 18q15-16 30 0t30 0t30 0q14-26 18 0q-12-14 16-9q-28-3-6 9q8-14 26-4t36-4"/></svg>
 <div class="pals"><button class="pet" data-p="cat" aria-label="cat"></button><button class="pet" data-p="bunny" aria-label="bunny" style="animation-delay:.4s"></button><button class="pet" data-p="star" aria-label="star pet" style="animation-delay:.8s"></button><div class="say" id="say" aria-live="polite">hi! tap one of us ☆</div></div>
 </header>
-<div id="look" aria-label="theme settings"></div>
 <p><small id="sync" role="status"></small></p>
 <nav id="nav"></nav>
 <div id="stk"></div>
@@ -191,7 +190,9 @@ html[data-skin=acubi] :is(#deco,#hdeco) svg{animation-name:wobble;animation-dura
 <div id="view"></div>
 <div class="track" aria-hidden="true"><span class="pet" data-p="cat"></span></div>
 <div class="row" style="justify-content:space-between"><button id="prev">Previous page</button><button id="next">Next page</button></div>
-<details><summary>Settings: change theme</summary><div class="row" id="themes" style="margin-top:10px"></div></details>
+<details><summary>Settings</summary>
+<div id="look" aria-label="theme settings"></div>
+<div class="row"><button id="savenow">Save changes</button><small id="saved" role="status"></small></div></details>
 <details><summary>Back up or restore my planner</summary>
 <p><small>When the line under the title says saved online, your entries are also stored with your Claude account. A backup is still a good spare copy.</small></p>
 <textarea id="bk"></textarea>
@@ -208,7 +209,7 @@ const DATED=['week','done','water','note','todo'];
 function parts(){const o={};for(const k of Object.keys(base)){if(DATED.includes(k)){for(const d in S[k]){const id=k+'_'+d.slice(0,7);(o[id]??={})[d]=S[k][d]}}else o[k]=S[k]}for(const id in o)o[id]=JSON.stringify(o[id]);return o}
 const status=t=>$('#sync').textContent=t;
 async function push(){if(!col||busy)return;busy=true;try{let changed;do{changed=false;for(const [id,v] of Object.entries(parts())){if(seen[id]===v)continue;status('saving...');await col.doc(id).set({v});seen[id]=v;changed=true}}while(changed);keep();status('✓ saved online')}catch(e){status('Not saved online yet. Kept in this browser; will retry on your next change.')}busy=false}
-async function startSync(){const local='Saving in this browser only.';status('connecting...');try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return status(local);const c=db.collection('data/users/'+await user.id()),snap=await c.get();if(!snap.docs.length&&snap.metadata?.fromCache)return status(local+' Reload to try again.');const mine=parts();for(const doc of snap.docs){const id=doc.id,v=doc.data().v,[k,m]=id.split('_');if(!(k in base))continue;if(mine[id]!==undefined&&seen[id]!==undefined&&mine[id]!==seen[id])continue;const val=JSON.parse(v);if(m)S[k]={...S[k],...val};else S[k]=val;seen[id]=v}col=c;keep();render();push()}catch(e){status(local+' Online saving did not connect; reload to try again.')}}
+async function startSync(){const local='Saves automatically in this browser.';status('connecting...');try{const db=await window.claude?.use('db'),user=await window.claude?.use('user');if(!db||!user)return status(local);const c=db.collection('data/users/'+await user.id()),snap=await c.get();if(!snap.docs.length&&snap.metadata?.fromCache)return status(local+' Reload to try again.');const mine=parts();for(const doc of snap.docs){const id=doc.id,v=doc.data().v,[k,m]=id.split('_');if(!(k in base))continue;if(mine[id]!==undefined&&seen[id]!==undefined&&mine[id]!==seen[id])continue;const val=JSON.parse(v);if(m)S[k]={...S[k],...val};else S[k]=val;seen[id]=v}col=c;keep();render();push()}catch(e){status(local+' Online saving did not connect; reload to try again.')}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -254,9 +255,7 @@ const THEMES={lilac:null,
 'blue sky':['#dfeeff','#fbfdff','#344a6b','#5b7194','#bfd5f0','#a9cbf7','#d6e8ff','#ffe4ee','#e7e3ff','#dcf5f2'],
 'midnight':['#0b0716','#171127','#f1eaff','#b7aacd','#3b2f5c','#6b4bb0','#2a1d45','#14303a','#3a2a1e','#1b2448'],
 'acubi grey':['#d9d8d5','#f1f0ec','#232327','#5f5f66','#bdbcb9','#b4b6bb','#e4e3df','#d5d6d9','#ecebe6','#cfd3d8']};
-function theme(){const t=THEMES[S.theme],st=document.documentElement.style;['bg','card','ink','mute','line','blue','p1','p2','p3','p4'].forEach((k,i)=>t?st.setProperty('--'+k,t[i]):st.removeProperty('--'+k));st.colorScheme=t?(S.theme=='midnight'?'dark':'light'):'';$('#themes').innerHTML=Object.keys(THEMES).map(n=>`<button data-th="${n}" aria-pressed="${n==S.theme}">${n==S.theme?'✓ ':''}${n}</button>`).join('')}
-$('#themes').onclick=e=>{const n=e.target.dataset.th;if(n){S.theme=n;save();theme()}};
-function render(){theme();drawSticky();if(shown!==tab){shown=tab;const v=$('#view');v.classList.remove('turn');void v.offsetWidth;v.classList.add('turn')}$('#nav').innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');$('#view').innerHTML=V[tab]()}
+function render(){drawSticky();if(shown!==tab){shown=tab;const v=$('#view');v.classList.remove('turn');void v.offsetWidth;v.classList.add('turn')}$('#nav').innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');$('#view').innerHTML=V[tab]()}
 function route(){tab=V[location.hash.slice(1)]?location.hash.slice(1):'today';render()}
 addEventListener('hashchange',route);
 let armed;
@@ -332,5 +331,6 @@ $('#hdeco').innerHTML=st.join('');$('#deco').innerHTML=st.length?SPOTS.map((p,i)
 $('#look').innerHTML=Object.entries(NAMES).map(([k,n])=>`<button data-k="${k}" class="${k==look.skin?'on':''}">${n}</button>`).join('')+`<button data-m="1">${look.mode=='dark'?'☀ light mode':'☾ dark mode'}</button>`}
 $('#look').onclick=e=>{const d=e.target.dataset;if(d.k)look.skin=d.k;else if(d.m)look.mode=look.mode=='dark'?'light':'dark';else return;try{localStorage.setItem(KEY+'look',JSON.stringify(look))}catch(x){}dress()};
 dress();
+$('#savenow').onclick=()=>{if($('#td')?.value.trim())$('[data-a=addt]').click();try{localStorage.setItem(KEY,JSON.stringify(S));save();$('#saved').textContent='✓ saved at '+new Date().toLocaleTimeString()}catch(e){$('#saved').textContent='Could not save in this browser. Copy a backup.'}};
 route();startSync();
 </script></body></html>
